@@ -4,6 +4,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 
 part 'cache_local.g.dart'; // generado con: dart run build_runner build
 
+// Una fila por lectura de un contenedor
 class LecturasCache extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get contenedor => text()();
@@ -29,6 +30,7 @@ class CacheDb extends _$CacheDb {
         ),
       );
 
+  // Las 50 lecturas mas recientes del contenedor
   Future<List<LecturasCacheData>> ultimas(String c) =>
       (select(lecturasCache)
             ..where((l) => l.contenedor.equals(c))
